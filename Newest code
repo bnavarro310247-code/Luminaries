@@ -1,0 +1,86 @@
+#include <Servo.h>
+
+Servo girlServo;
+Servo playServo;
+Servo womanServo;
+Servo basketServo;
+Servo dieServo;
+Servo destroyServo;
+
+const int ruby = 1;
+const int girl = A0;
+const int eye1 = 2;
+const int playwrite = A1;
+const int eye2 = 3;
+const int woman = A2;
+const int crown = 4;
+const int basket = A3;
+const int bird = 5;
+const int die = A4;
+const int sword = 6;
+const int destroy = A5;
+
+void setup() {
+  // servos
+  girlServo.attach(girl);
+  girlServo.write(0);
+  playServo.attach(playwrite);
+  playServo.write(0);
+  womanServo.attach(woman);
+  womanServo.write(1);
+  basketServo.attach(basket);
+  basketServo.write(0);
+  dieServo.attach(die);
+  dieServo.write(0);
+  destroyServo.attach(destroy);
+  destroyServo.write(0);
+
+  //buttons
+  pinMode(ruby, INPUT_PULLUP);
+  pinMode(eye1, INPUT_PULLUP);
+  pinMode(eye2, INPUT_PULLUP);
+  pinMode(crown, INPUT_PULLUP);
+  pinMode(bird, INPUT_PULLUP);
+  pinMode(sword, INPUT_PULLUP);
+}
+
+void loop() {
+  if (digitalRead(ruby) == LOW) {
+    girlServo.write(180);
+  }
+  else{
+ girlServo.write(0);
+  }
+
+    if (digitalRead(eye1) == LOW) {
+    playServo.write(180);
+  }
+ else{
+ playServo.write(0);
+ }
+  if (digitalRead(eye2) == LOW) {
+    womanServo.write(180);
+  }
+   else{
+ womanServo.write(0);
+   }
+  if (digitalRead(crown) == LOW) {
+    basketServo.write(90);
+  }
+ else{
+ basketServo.write(0);
+ }
+  if (digitalRead(bird) == LOW) {
+    dieServo.write(180);
+  }
+   else{
+ dieServo.write(0);
+   }
+  if (digitalRead(sword) == LOW) {
+    destroyServo.write(60);
+  }
+   else{
+ destroyServo.write(0);
+   }
+}
+  
